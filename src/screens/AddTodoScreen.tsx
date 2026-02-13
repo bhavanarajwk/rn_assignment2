@@ -1,25 +1,25 @@
 import React, { useState } from 'react';
-import { View, TextInput, Button } from 'react-native';
-import { useDispatch } from 'react-redux';
-import { addTodo } from '../redux/todoSlice';
+import { View, TextInput, Button, Alert } from 'react-native';
+import { useAddTodoMutation } from '../api/todoApi';
 
 export default function AddTodoScreen() {
 
   const [text, setText] = useState('');
-  const dispatch = useDispatch();
+  const [addTodo, { isLoading }] = useAddTodoMutation();
 
-  const handleAdd = () => {
+  const handleAdd = async () => {
 
-    if (!text) return;
+    if (!text.trim()) return;
 
-    dispatch(addTodo({
-      id: Date.now(),
+    await addTodo({
       title: text,
-      completed: false
-    }));
+      completed: false,
+      userId: 1,
+    });
 
     setText('');
   };
+
 
   return (
     <View style={{ padding: 20 }}>
@@ -28,10 +28,13 @@ export default function AddTodoScreen() {
         placeholder="Enter Todo"
         value={text}
         onChangeText={setText}
-        style={{ borderWidth: 1, padding: 10 }}
+        style={{ borderWidth: 1, padding: 10, marginBottom: 10 }}
       />
 
-      <Button title="Add Todo" onPress={handleAdd} />
+      <Button
+        title={isLoading ? "Adding..." : "Add Todo"}
+        onPress={handleAdd}
+      />
 
     </View>
   );

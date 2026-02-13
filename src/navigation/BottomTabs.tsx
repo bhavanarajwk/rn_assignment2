@@ -2,7 +2,7 @@ import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import AddTodoScreen from '../screens/AddTodoScreen';
-import TodoScreen from '../screens/TodoScreen';
+import AllTodoScreen from '../screens/AllTodoScreen';
 import CompletedScreen from '../screens/CompletedScreen';
 import PendingScreen from '../screens/PendingScreen';
 
@@ -14,7 +14,7 @@ export default function BottomTabs() {
     <Tab.Navigator>
 
       <Tab.Screen name="Add" component={AddTodoScreen} />
-      <Tab.Screen name="All" component={TodoScreen} />
+      <Tab.Screen name="All" component={AllTodoScreen} />
       <Tab.Screen name="Pending" component={PendingScreen} />
       <Tab.Screen name="Completed" component={CompletedScreen} />
 

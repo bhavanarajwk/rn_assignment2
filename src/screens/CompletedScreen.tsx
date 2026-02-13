@@ -1,19 +1,18 @@
 import React from 'react';
-import { FlatList } from 'react-native';
-import { useSelector } from 'react-redux';
-import TodoItem from '../components/TodoItem';
+import { FlatList, Text } from 'react-native';
+import { useGetTodosQuery } from '../api/todoApi';
 
 export default function CompletedScreen() {
 
-  const todos = useSelector(state =>
-    state.todos.filter(t => t.completed)
-  );
+  const { data } = useGetTodosQuery();
+
+  const completed = data?.filter(t => t.completed);
 
   return (
     <FlatList
-      data={todos}
-      keyExtractor={i => i.id.toString()}
-      renderItem={({ item }) => <TodoItem item={item} />}
+      data={completed}
+      keyExtractor={(i) => i.id.toString()}
+      renderItem={({ item }) => <Text>{item.title}</Text>}
     />
   );
 }
